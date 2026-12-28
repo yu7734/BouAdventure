@@ -7,10 +7,10 @@ public class MagicCircle : MonoBehaviour
 
     [SerializeField] private float time = 0;
     [SerializeField] private float summonTime = 2.5f;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     void Start()
     {
-        
+        EnemyPool.instance.SetSummonPosition(circle.position);
     }
 
     // Update is called once per frame
@@ -24,7 +24,7 @@ public class MagicCircle : MonoBehaviour
     {
         if(time > summonTime)
         {
-            Instantiate(enemy , circle.position, Quaternion.identity);
+            EnemyPool.instance.GetEnemy();
             time = 0f;
         }
     }
