@@ -999,6 +999,7 @@ GameObject:
   m_Component:
   - component: {fileID: 139578565}
   - component: {fileID: 139578566}
+  - component: {fileID: 139578567}
   m_Layer: 0
   m_Name: EnemySpawner2 (1)
   m_TagString: Untagged
@@ -1034,6 +1035,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemy: {fileID: 7649647622818268810, guid: 9ef62c3feae224085bf5facb6e6323af, type: 3}
+  player: {fileID: 8029393}
+  poolType: 1
+--- !u!114 &139578567
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 139578564}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e632b9cb16b9a384f90cff62be8d324b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActiveDistance
+  spawnerDistance: 0
+  magicCircleDistance: 0
+  player: {fileID: 8029393}
 --- !u!1 &141878077
 GameObject:
   m_ObjectHideFlags: 0
@@ -1122,6 +1140,7 @@ GameObject:
   m_Component:
   - component: {fileID: 160332301}
   - component: {fileID: 160332302}
+  - component: {fileID: 160332303}
   m_Layer: 0
   m_Name: EnemySpawner1 (5)
   m_TagString: Untagged
@@ -1157,6 +1176,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemy: {fileID: 1233693961158620141, guid: 4305a4f88542b4f12927119f08545b9f, type: 3}
+  player: {fileID: 8029393}
+  poolType: 0
+--- !u!114 &160332303
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 160332300}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e632b9cb16b9a384f90cff62be8d324b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActiveDistance
+  spawnerDistance: 0
+  magicCircleDistance: 0
+  player: {fileID: 8029393}
 --- !u!1 &161529046
 GameObject:
   m_ObjectHideFlags: 0
@@ -2359,7 +2395,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8fdbf7dc525041439fa42155a314ded, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyPool
-  enemyPrefab: {fileID: 0}
+  contents:
+  - type: 0
+    obj: {fileID: 1233693961158620141, guid: 4305a4f88542b4f12927119f08545b9f, type: 3}
+  - type: 1
+    obj: {fileID: 7649647622818268810, guid: 9ef62c3feae224085bf5facb6e6323af, type: 3}
+  initCapacity: 5
+  maxSize: 20
 --- !u!4 &238099300
 Transform:
   m_ObjectHideFlags: 0
@@ -3419,6 +3461,7 @@ GameObject:
   m_Component:
   - component: {fileID: 497913039}
   - component: {fileID: 497913038}
+  - component: {fileID: 497913040}
   m_Layer: 0
   m_Name: EnemySpawner1 (7)
   m_TagString: Untagged
@@ -3439,6 +3482,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemy: {fileID: 1233693961158620141, guid: 4305a4f88542b4f12927119f08545b9f, type: 3}
+  player: {fileID: 8029393}
+  poolType: 0
 --- !u!4 &497913039
 Transform:
   m_ObjectHideFlags: 0
@@ -3454,6 +3499,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 326067450}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &497913040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 497913037}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e632b9cb16b9a384f90cff62be8d324b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActiveDistance
+  spawnerDistance: 0
+  magicCircleDistance: 0
+  player: {fileID: 8029393}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -5670,9 +5730,10 @@ GameObject:
   - component: {fileID: 838818799}
   - component: {fileID: 838818798}
   - component: {fileID: 838818797}
+  - component: {fileID: 838818800}
   m_Layer: 0
   m_Name: mahoujin2_0
-  m_TagString: Untagged
+  m_TagString: MagicCircle
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5690,9 +5751,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   circle: {fileID: 838818799}
-  enemy: {fileID: 7649647622818268810, guid: 9ef62c3feae224085bf5facb6e6323af, type: 3}
-  time: 0
   summonTime: 4
+  poolType: 1
 --- !u!212 &838818798
 SpriteRenderer:
   serializedVersion: 3
@@ -5768,6 +5828,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &838818800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 838818796}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e632b9cb16b9a384f90cff62be8d324b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActiveDistance
+  spawnerDistance: 0
+  magicCircleDistance: 0
+  player: {fileID: 8029393}
 --- !u!1 &861199468
 GameObject:
   m_ObjectHideFlags: 0
@@ -6064,6 +6139,7 @@ GameObject:
   m_Component:
   - component: {fileID: 885671409}
   - component: {fileID: 885671410}
+  - component: {fileID: 885671411}
   m_Layer: 0
   m_Name: EnemySpawner3 (3)
   m_TagString: Untagged
@@ -6099,6 +6175,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemy: {fileID: 9186779915567898064, guid: c29dfd5ea23b746a1bc358917a50ae39, type: 3}
+  player: {fileID: 8029393}
+  poolType: 0
+--- !u!114 &885671411
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 885671408}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e632b9cb16b9a384f90cff62be8d324b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActiveDistance
+  spawnerDistance: 0
+  magicCircleDistance: 0
+  player: {fileID: 8029393}
 --- !u!1 &902489823
 GameObject:
   m_ObjectHideFlags: 0
@@ -6303,6 +6396,7 @@ GameObject:
   m_Component:
   - component: {fileID: 931694909}
   - component: {fileID: 931694910}
+  - component: {fileID: 931694911}
   m_Layer: 0
   m_Name: EnemySpawner3 (1)
   m_TagString: Untagged
@@ -6338,6 +6432,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemy: {fileID: 9186779915567898064, guid: c29dfd5ea23b746a1bc358917a50ae39, type: 3}
+  player: {fileID: 8029393}
+  poolType: 0
+--- !u!114 &931694911
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 931694908}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e632b9cb16b9a384f90cff62be8d324b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActiveDistance
+  spawnerDistance: 0
+  magicCircleDistance: 0
+  player: {fileID: 8029393}
 --- !u!1 &940885240
 GameObject:
   m_ObjectHideFlags: 0
@@ -7362,6 +7473,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1123909480}
   - component: {fileID: 1123909481}
+  - component: {fileID: 1123909482}
   m_Layer: 0
   m_Name: EnemySpawner2 (4)
   m_TagString: Untagged
@@ -7397,6 +7509,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemy: {fileID: 7649647622818268810, guid: 9ef62c3feae224085bf5facb6e6323af, type: 3}
+  player: {fileID: 8029393}
+  poolType: 1
+--- !u!114 &1123909482
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1123909479}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e632b9cb16b9a384f90cff62be8d324b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActiveDistance
+  spawnerDistance: 0
+  magicCircleDistance: 0
+  player: {fileID: 8029393}
 --- !u!1 &1143785711
 GameObject:
   m_ObjectHideFlags: 0
@@ -7601,6 +7730,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1174994665}
   - component: {fileID: 1174994666}
+  - component: {fileID: 1174994667}
   m_Layer: 0
   m_Name: EnemySpawner1 (6)
   m_TagString: Untagged
@@ -7636,6 +7766,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemy: {fileID: 1233693961158620141, guid: 4305a4f88542b4f12927119f08545b9f, type: 3}
+  player: {fileID: 8029393}
+  poolType: 0
+--- !u!114 &1174994667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1174994664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e632b9cb16b9a384f90cff62be8d324b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActiveDistance
+  spawnerDistance: 0
+  magicCircleDistance: 0
+  player: {fileID: 8029393}
 --- !u!1 &1195142905
 GameObject:
   m_ObjectHideFlags: 0
@@ -9229,6 +9376,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1414180268}
   - component: {fileID: 1414180269}
+  - component: {fileID: 1414180270}
   m_Layer: 0
   m_Name: EnemySpawner1 (2)
   m_TagString: Untagged
@@ -9264,6 +9412,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemy: {fileID: 1233693961158620141, guid: 4305a4f88542b4f12927119f08545b9f, type: 3}
+  player: {fileID: 8029393}
+  poolType: 0
+--- !u!114 &1414180270
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1414180267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e632b9cb16b9a384f90cff62be8d324b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActiveDistance
+  spawnerDistance: 0
+  magicCircleDistance: 0
+  player: {fileID: 8029393}
 --- !u!1001 &1424090466
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10460,6 +10625,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1561465023}
   - component: {fileID: 1561465024}
+  - component: {fileID: 1561465025}
   m_Layer: 0
   m_Name: EnemySpawner1 (3)
   m_TagString: Untagged
@@ -10495,6 +10661,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemy: {fileID: 1233693961158620141, guid: 4305a4f88542b4f12927119f08545b9f, type: 3}
+  player: {fileID: 8029393}
+  poolType: 0
+--- !u!114 &1561465025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1561465022}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e632b9cb16b9a384f90cff62be8d324b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActiveDistance
+  spawnerDistance: 0
+  magicCircleDistance: 0
+  player: {fileID: 8029393}
 --- !u!1 &1567896377
 GameObject:
   m_ObjectHideFlags: 0
@@ -11981,6 +12164,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1814788626}
   - component: {fileID: 1814788627}
+  - component: {fileID: 1814788628}
   m_Layer: 0
   m_Name: EnemySpawner1 (4)
   m_TagString: Untagged
@@ -12016,6 +12200,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemy: {fileID: 1233693961158620141, guid: 4305a4f88542b4f12927119f08545b9f, type: 3}
+  player: {fileID: 8029393}
+  poolType: 0
+--- !u!114 &1814788628
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1814788625}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e632b9cb16b9a384f90cff62be8d324b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActiveDistance
+  spawnerDistance: 0
+  magicCircleDistance: 0
+  player: {fileID: 8029393}
 --- !u!1 &1825055248
 GameObject:
   m_ObjectHideFlags: 0
@@ -12299,6 +12500,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1846601859}
   - component: {fileID: 1846601860}
+  - component: {fileID: 1846601861}
   m_Layer: 0
   m_Name: EnemySpawner2 (2)
   m_TagString: Untagged
@@ -12334,6 +12536,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemy: {fileID: 7649647622818268810, guid: 9ef62c3feae224085bf5facb6e6323af, type: 3}
+  player: {fileID: 8029393}
+  poolType: 1
+--- !u!114 &1846601861
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1846601858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e632b9cb16b9a384f90cff62be8d324b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActiveDistance
+  spawnerDistance: 0
+  magicCircleDistance: 0
+  player: {fileID: 8029393}
 --- !u!1 &1872257121
 GameObject:
   m_ObjectHideFlags: 0
@@ -22582,6 +22801,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1971264692}
   - component: {fileID: 1971264693}
+  - component: {fileID: 1971264694}
   m_Layer: 0
   m_Name: EnemySpawner1 (1)
   m_TagString: Untagged
@@ -22617,6 +22837,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemy: {fileID: 1233693961158620141, guid: 4305a4f88542b4f12927119f08545b9f, type: 3}
+  player: {fileID: 8029393}
+  poolType: 0
+--- !u!114 &1971264694
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1971264691}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e632b9cb16b9a384f90cff62be8d324b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActiveDistance
+  spawnerDistance: 0
+  magicCircleDistance: 0
+  player: {fileID: 8029393}
 --- !u!1 &1993707349
 GameObject:
   m_ObjectHideFlags: 0
@@ -22628,9 +22865,10 @@ GameObject:
   - component: {fileID: 1993707352}
   - component: {fileID: 1993707351}
   - component: {fileID: 1993707350}
+  - component: {fileID: 1993707353}
   m_Layer: 0
   m_Name: mahoujin2_0 (1)
-  m_TagString: Untagged
+  m_TagString: MagicCircle
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -22648,9 +22886,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   circle: {fileID: 1993707352}
-  enemy: {fileID: 7649647622818268810, guid: 9ef62c3feae224085bf5facb6e6323af, type: 3}
-  time: 0
   summonTime: 4
+  poolType: 1
 --- !u!212 &1993707351
 SpriteRenderer:
   serializedVersion: 3
@@ -22726,6 +22963,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1993707353
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1993707349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e632b9cb16b9a384f90cff62be8d324b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActiveDistance
+  spawnerDistance: 0
+  magicCircleDistance: 0
+  player: {fileID: 8029393}
 --- !u!1 &1996217804
 GameObject:
   m_ObjectHideFlags: 0
@@ -22737,9 +22989,10 @@ GameObject:
   - component: {fileID: 1996217806}
   - component: {fileID: 1996217805}
   - component: {fileID: 1996217807}
+  - component: {fileID: 1996217808}
   m_Layer: 0
   m_Name: mahoujin1_0
-  m_TagString: Untagged
+  m_TagString: MagicCircle
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -22832,9 +23085,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   circle: {fileID: 1996217806}
-  enemy: {fileID: 1233693961158620141, guid: 4305a4f88542b4f12927119f08545b9f, type: 3}
-  time: 0
   summonTime: 2.5
+  poolType: 0
+--- !u!114 &1996217808
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1996217804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e632b9cb16b9a384f90cff62be8d324b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActiveDistance
+  spawnerDistance: 0
+  magicCircleDistance: 0
+  player: {fileID: 8029393}
 --- !u!1 &1999585781
 GameObject:
   m_ObjectHideFlags: 0
@@ -22846,13 +23113,14 @@ GameObject:
   - component: {fileID: 1999585784}
   - component: {fileID: 1999585783}
   - component: {fileID: 1999585782}
+  - component: {fileID: 1999585785}
   m_Layer: 0
   m_Name: mahoujin1_0 (1)
-  m_TagString: Untagged
+  m_TagString: MagicCircle
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1999585782
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22866,9 +23134,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   circle: {fileID: 1999585784}
-  enemy: {fileID: 1233693961158620141, guid: 4305a4f88542b4f12927119f08545b9f, type: 3}
-  time: 0
   summonTime: 3
+  poolType: 0
 --- !u!212 &1999585783
 SpriteRenderer:
   serializedVersion: 3
@@ -22944,6 +23211,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1999585785
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1999585781}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e632b9cb16b9a384f90cff62be8d324b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActiveDistance
+  spawnerDistance: 0
+  magicCircleDistance: 0
+  player: {fileID: 8029393}
 --- !u!1 &2008012300
 GameObject:
   m_ObjectHideFlags: 0
@@ -23046,6 +23328,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2015189573}
   - component: {fileID: 2015189574}
+  - component: {fileID: 2015189575}
   m_Layer: 0
   m_Name: EnemySpawner2
   m_TagString: Untagged
@@ -23081,6 +23364,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemy: {fileID: 7649647622818268810, guid: 9ef62c3feae224085bf5facb6e6323af, type: 3}
+  player: {fileID: 8029393}
+  poolType: 1
+--- !u!114 &2015189575
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2015189572}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e632b9cb16b9a384f90cff62be8d324b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActiveDistance
+  spawnerDistance: 0
+  magicCircleDistance: 0
+  player: {fileID: 8029393}
 --- !u!1 &2021449805
 GameObject:
   m_ObjectHideFlags: 0
@@ -23420,6 +23720,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2042537609}
   - component: {fileID: 2042537610}
+  - component: {fileID: 2042537611}
   m_Layer: 0
   m_Name: EnemySpawner3 (2)
   m_TagString: Untagged
@@ -23455,6 +23756,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemy: {fileID: 9186779915567898064, guid: c29dfd5ea23b746a1bc358917a50ae39, type: 3}
+  player: {fileID: 8029393}
+  poolType: 0
+--- !u!114 &2042537611
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2042537608}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e632b9cb16b9a384f90cff62be8d324b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActiveDistance
+  spawnerDistance: 0
+  magicCircleDistance: 0
+  player: {fileID: 8029393}
 --- !u!1 &2045348184
 GameObject:
   m_ObjectHideFlags: 0
@@ -23919,6 +24237,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2100495536}
   - component: {fileID: 2100495537}
+  - component: {fileID: 2100495538}
   m_Layer: 0
   m_Name: EnemySpawner1
   m_TagString: Untagged
@@ -23954,6 +24273,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemy: {fileID: 1233693961158620141, guid: 4305a4f88542b4f12927119f08545b9f, type: 3}
+  player: {fileID: 8029393}
+  poolType: 0
+--- !u!114 &2100495538
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2100495535}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e632b9cb16b9a384f90cff62be8d324b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActiveDistance
+  spawnerDistance: 0
+  magicCircleDistance: 0
+  player: {fileID: 8029393}
 --- !u!1 &2104453620
 GameObject:
   m_ObjectHideFlags: 0
@@ -23964,6 +24300,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2104453621}
   - component: {fileID: 2104453622}
+  - component: {fileID: 2104453623}
   m_Layer: 0
   m_Name: EnemySpawner2 (3)
   m_TagString: Untagged
@@ -23999,6 +24336,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemy: {fileID: 7649647622818268810, guid: 9ef62c3feae224085bf5facb6e6323af, type: 3}
+  player: {fileID: 8029393}
+  poolType: 1
+--- !u!114 &2104453623
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2104453620}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e632b9cb16b9a384f90cff62be8d324b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActiveDistance
+  spawnerDistance: 0
+  magicCircleDistance: 0
+  player: {fileID: 8029393}
 --- !u!1 &2105649588
 GameObject:
   m_ObjectHideFlags: 0
@@ -24009,6 +24363,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2105649589}
   - component: {fileID: 2105649590}
+  - component: {fileID: 2105649591}
   m_Layer: 0
   m_Name: EnemySpawner3
   m_TagString: Untagged
@@ -24044,6 +24399,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemy: {fileID: 9186779915567898064, guid: c29dfd5ea23b746a1bc358917a50ae39, type: 3}
+  player: {fileID: 8029393}
+  poolType: 0
+--- !u!114 &2105649591
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2105649588}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e632b9cb16b9a384f90cff62be8d324b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActiveDistance
+  spawnerDistance: 0
+  magicCircleDistance: 0
+  player: {fileID: 8029393}
 --- !u!1 &2112736217
 GameObject:
   m_ObjectHideFlags: 0

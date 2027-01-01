@@ -1,13 +1,11 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class enemy2 : Enemy
 {
-    [Header("ç§»å‹•é€Ÿåº¦")]
+    [Header("ˆÚ“®‘¬“x")]
     private float moveSpeedEne2 = 4;
     private int attackPowerEne2 = 1;
-    [SerializeField, Header("ã‚¸ãƒ£ãƒ³ãƒ—åŠ›")]
+    [SerializeField, Header("ƒWƒƒƒ“ƒv—Í")]
     private float jumpPower;
     private Vector2 moveDirectionEne2;
 
@@ -33,13 +31,13 @@ public class enemy2 : Enemy
         HitFloor();
     }
 
-    private void Move()//å‹•ã
+    private void Move()//“®‚«
     {
         //if(! bFloor)return;
         rigidEne2.linearVelocity = new Vector2(moveDirectionEne2.x * moveSpeedEne2, rigidEne2.linearVelocity.y);
     }
 
-    private void ChangeMoveDirection()//å£ã«è§¦ã‚ŒãŸã‚‰å‘ãã‚’å¤‰ãˆã‚‹
+    private void ChangeMoveDirection()//•Ç‚ÉG‚ê‚½‚çŒü‚«‚ğ•Ï‚¦‚é
     {
         Vector2 halfSize = transform.lossyScale / 2.0f;
         int layerMask = LayerMask.GetMask("Floor");
@@ -70,7 +68,7 @@ public class enemy2 : Enemy
         }
     }
 
-    private void HitFloor()//åºŠã«è§¦ã‚ŒãŸã‚‰
+    private void HitFloor()//°‚ÉG‚ê‚½‚ç
     {
         int layerMask = LayerMask.GetMask("Floor");
         Vector3 rayPos = transform.position - new Vector3(0.0f, transform.lossyScale.y / 2.0f);
@@ -89,16 +87,16 @@ public class enemy2 : Enemy
         }
     }
 
-    public void PlayerDamage(Player player)//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã«å½“ãŸã£ãŸã‚‰
+    public void PlayerDamage(Player player)//ƒvƒŒƒCƒ„[‚É“–‚½‚Á‚½‚ç
     {
         player.Damage(attackPowerEne2);
     }
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        if(collision.gameObject.tag=="DestroyZone")
+        if(collision.gameObject.tag == "DestroyZone")
         {
-            Destroy(gameObject);
+            EnemyPool.instance.ReleaseEnemy(EnemyPool.PoolType.RunEnemy, this.gameObject);
         }
     }
 }

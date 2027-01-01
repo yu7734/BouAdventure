@@ -1,15 +1,14 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class MiddlePoint : MonoBehaviour
 {
-    [SerializeField, Header("È≠îÊ≥ïÈô£")]
+    [SerializeField, Header("ñÇñ@êw")]
     private GameObject magicCircle;
     [SerializeField]
     private GameObject[] setMagicCircle;
-    [SerializeField, Header("Êïµ")]
+    [SerializeField, Header("ìG")]
     private GameObject[] setEnemy;
-    [SerializeField, Header("Â£Å")]
+    [SerializeField, Header("ï«")]
     private GameObject[] wall;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -18,12 +17,6 @@ public class MiddlePoint : MonoBehaviour
             setMagicCircle[i].SetActive(false);
         for (int i = 0; i < setEnemy.Length; ++i)
             setEnemy[i].SetActive(false);
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 
     public void MiddleKey()

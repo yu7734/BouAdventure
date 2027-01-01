@@ -1,36 +1,33 @@
-using System;
 using System.Collections;
-using System.Collections.Generic;
-//using UnityEditor.SearchService;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class Player : MonoBehaviour
 {
-    [SerializeField,Header("ç§»å‹•é€Ÿåº¦")]
+    [SerializeField,Header("ˆÚ“®‘¬“x")]
     private float moveSpeed;
-    [SerializeField,Header("ã‚¸ãƒ£ãƒ³ãƒ—é€Ÿåº¦")]
+    [SerializeField,Header("ƒWƒƒƒ“ƒv‘¬“x")]
     private float jumpspeed;
-    [SerializeField,Header("ç©ºä¸­ç§»å‹•é€Ÿåº¦å€ç‡")]
+    [SerializeField,Header("‹ó’†ˆÚ“®‘¬“x”{—¦")]
     private float airMovespeedRate;
-    [SerializeField,Header("ä½“åŠ›")]
+    [SerializeField,Header("‘Ì—Í")]
     private int hp;
-    [SerializeField,Header("ç„¡æ•µæ™‚é–“")]
+    [SerializeField,Header("–³“GŠÔ")]
     private float damageTime;
-    [SerializeField,Header("ç‚¹æ»…æ™‚é–“")]
+    [SerializeField,Header("“_–ÅŠÔ")]
     private float flashTime;
-    [SerializeField,Header("ã‚¸ãƒ£ãƒ³ãƒ—SE")]
+    [SerializeField,Header("ƒWƒƒƒ“ƒvSE")]
     private GameObject jumpSE;
-    [SerializeField,Header("ãƒ€ãƒ¡ãƒ¼ã‚¸SE")]
+    [SerializeField,Header("ƒ_ƒ[ƒWSE")]
     private GameObject damageSE;
-    [SerializeField,Header("ã‚´ãƒ¼ãƒ«")]
+    [SerializeField,Header("ƒS[ƒ‹")]
     private GameObject goal;
-    [SerializeField,Header("ã‚¹ãƒ†ã‚£ãƒƒã‚¯")]
+    [SerializeField,Header("ƒXƒeƒBƒbƒN")]
     private FixedJoystick joystick;
-    [SerializeField, Header("å‹•ãåºŠ")]
+    [SerializeField, Header("“®‚­°")]
     public bool checkMoveGround;
-    [SerializeField, Header("æ•µ")]
+    [SerializeField, Header("“G")]
     public GameObject[] enemys;
     [SerializeField]
     public GameObject[] middlePoints;
@@ -39,12 +36,12 @@ public class Player : MonoBehaviour
     public EnemyBoss enemyBoss;
 
 
-    private Vector2 inputDirection;//ã‚¤ãƒ³ãƒ—ãƒƒãƒˆã‚·ã‚¹ãƒ†ãƒ 
-    private Rigidbody2D rigid;//ç‰©ç†ã‚¨ãƒ³ã‚¸ãƒ³
-    private Animator anime;//ã‚¢ãƒ‹ãƒ¡
+    private Vector2 inputDirection;//ƒCƒ“ƒvƒbƒgƒVƒXƒeƒ€
+    private Rigidbody2D rigid;//•¨—ƒGƒ“ƒWƒ“
+    private Animator anime;//ƒAƒjƒ
     private SpriteRenderer spriteRenderer;
-    private bool bJump;//ã‚¸ãƒ£ãƒ³ãƒ—
-    private bool canJump = true;//ã‚¸ãƒ£ãƒ³ãƒ—å‡ºæ¥ã‚‹ã‹
+    private bool bJump;//ƒWƒƒƒ“ƒv
+    private bool canJump = true;//ƒWƒƒƒ“ƒvo—ˆ‚é‚©
     private MoveGround moveGrd = null;
     
     // Start is called before the first frame update
@@ -66,40 +63,40 @@ public class Player : MonoBehaviour
         //Debug.Log(hp);
     }
 
-    private void Move()//ç§»å‹•ã«é–¢ã™ã‚‹äº‹
+    private void Move()//ˆÚ“®‚ÉŠÖ‚·‚é–
     {
-        float speed = moveSpeed;//ä¸€æ™‚çš„ãªç§»å‹•ã‚¹ãƒ”ãƒ¼ãƒ‰
+        float speed = moveSpeed;//ˆê“I‚ÈˆÚ“®ƒXƒs[ƒh
         float horizontal = inputDirection.x;
 
         if(!IsGrounded())
         {
-            if(rigid.linearVelocity.y < 0.0f)//è½ä¸‹ä¸­ãªã‚‰ã‚¹ãƒ”ãƒ¼ãƒ‰ã‚’æ¸›ã‚‰ã™
+            if(rigid.linearVelocity.y < 0.0f)//—‰º’†‚È‚çƒXƒs[ƒh‚ğŒ¸‚ç‚·
                speed *= airMovespeedRate;
         }
-        if(Mathf.Abs(joystick.Horizontal) > Mathf.Epsilon)//ã‚¸ãƒ§ã‚¤ã‚¹ãƒ†ã‚£ãƒƒã‚¯ãªã‚‰
+        if(Mathf.Abs(joystick.Horizontal) > Mathf.Epsilon)//ƒWƒ‡ƒCƒXƒeƒBƒbƒN‚È‚ç
             horizontal = joystick.Horizontal;
-            rigid.linearVelocity = new Vector2(horizontal * speed, rigid.linearVelocity.y);//æ¨ªç§»å‹•
-        if (!bJump)//åœ°ä¸Šã®ã¿ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³å†ç”Ÿ
-            anime.SetBool("Walk", horizontal != 0.0f);//ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã«ã€Œæ­©ã„ã¦ã„ã‚‹ã€ã‹åˆ¤æ–­
+            rigid.linearVelocity = new Vector2(horizontal * speed, rigid.linearVelocity.y);//‰¡ˆÚ“®
+        if (!bJump)//’nã‚Ì‚İƒAƒjƒ[ƒVƒ‡ƒ“Ä¶
+            anime.SetBool("Walk", horizontal != 0.0f);//ƒAƒjƒ[ƒVƒ‡ƒ“‚Éu•à‚¢‚Ä‚¢‚év‚©”»’f
             
     }
 
-    private void LookMoveDirec()//å…¥åŠ›æ–¹å‘ã«å¿œã˜ã¦ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®å‘ãã‚’å·¦å³åå¯¾
+    private void LookMoveDirec()//“ü—Í•ûŒü‚É‰‚¶‚ÄƒvƒŒƒCƒ„[‚ÌŒü‚«‚ğ¶‰E”½‘Î
     {
         if(inputDirection.x > 0.0f || joystick.Horizontal > 0.0f)
-            transform.localScale = new Vector3(1, 1, 1); // å³å‘ã
+            transform.localScale = new Vector3(1, 1, 1); // ‰EŒü‚«
         else if(inputDirection.x < 0.0f || joystick.Horizontal < 0.0f)
-            transform.localScale = new Vector3(-1, 1, 1); // å·¦å‘ã
+            transform.localScale = new Vector3(-1, 1, 1); // ¶Œü‚«
     }
 
-    public void OnMove(InputAction.CallbackContext context)//ç§»å‹•ã«é–¢ã™ã‚‹å…¥åŠ›å‡¦ç†
+    public void OnMove(InputAction.CallbackContext context)//ˆÚ“®‚ÉŠÖ‚·‚é“ü—Íˆ—
     {
         inputDirection = context.ReadValue<Vector2>();
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.tag == "Enemy")//æ•µã«è§¦ã‚ŒãŸã‚‰
+        if (collision.gameObject.tag == "Enemy"@|| collision.gameObject.tag == "Enemy2")//“G‚ÉG‚ê‚½‚ç
         {
             HitEnemy(collision.gameObject);
         }
@@ -107,7 +104,7 @@ public class Player : MonoBehaviour
         {
             HitBoss(collision.gameObject);
         }
-        else if (collision.gameObject.tag == "Goal")//ã‚´ãƒ¼ãƒ«ã«è§¦ã‚ŒãŸã‚‰ã‚²ãƒ¼ãƒ ã‚¯ãƒªã‚¢
+        else if (collision.gameObject.tag == "Goal")//ƒS[ƒ‹‚ÉG‚ê‚½‚çƒQ[ƒ€ƒNƒŠƒA
         {
             FindObjectOfType<MainManager>().ShowGameClearUI();
             enabled = false;
@@ -124,7 +121,7 @@ public class Player : MonoBehaviour
         else if (collision.gameObject.tag == "GrandMove")
         {
             moveGrd = collision.gameObject.GetComponent<MoveGround>();
-            transform.SetParent(collision.transform);//åºŠã‚’è¦ªã«è¨­å®š
+            transform.SetParent(collision.transform);//°‚ğe‚Éİ’è
         }
     }
 
@@ -132,9 +129,9 @@ public class Player : MonoBehaviour
     {
         if (collision.gameObject.tag == "GrandMove")
         {
-            //å‹•ãåºŠã‹ã‚‰é›¢ã‚ŒãŸ
+            //“®‚­°‚©‚ç—£‚ê‚½
             moveGrd = null;
-            transform.SetParent(null);//åºŠã‹ã‚‰é›¢ã‚ŒãŸã‚‰è¦ªã‚’å¤–ã™
+            transform.SetParent(null);//°‚©‚ç—£‚ê‚½‚çe‚ğŠO‚·
         }
     }
     
@@ -142,7 +139,7 @@ public class Player : MonoBehaviour
     int goalCoinCount = 25;
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.gameObject.tag == "Coin")//ã‚³ã‚¤ãƒ³ã«è§¦ã‚ŒãŸã‚‰
+        if (other.gameObject.tag == "Coin")//ƒRƒCƒ“‚ÉG‚ê‚½‚ç
         {
             coin++;
             Debug.Log(coin);
@@ -152,7 +149,7 @@ public class Player : MonoBehaviour
                     goalCoinCount = 40;
                     break;
             }
-            if (coin >= goalCoinCount)//ã‚³ã‚¤ãƒ³ãŒé›†ã¾ã£ãŸã‚‰
+            if (coin >= goalCoinCount)//ƒRƒCƒ“‚ªW‚Ü‚Á‚½‚ç
                 goal.SetActive(true);
         }
     }
@@ -174,15 +171,10 @@ public class Player : MonoBehaviour
             bJump = false;
             anime.SetBool("Jump", bJump);
         }
-        // else if(rayHit.transform.tag == "GrandMove" && bJump)
-        // {
-        //     bJump = false;
-        //     anime.SetBool("Jump", bJump);
-        // }
         Debug.DrawRay(rayPos, Vector3.down * 0.1f, Color.red);
     }
 
-    private bool IsGrounded()//åœ°é¢ã«æ¥ã—ã¦ã„ã‚‹ã‹
+    private bool IsGrounded()//’n–Ê‚ÉÚ‚µ‚Ä‚¢‚é‚©
 {
     int layerMask = LayerMask.GetMask("Floor");
     Vector2 origin = (Vector2)transform.position + Vector2.down * (spriteRenderer.bounds.extents.y + 0.1f);
@@ -191,20 +183,25 @@ public class Player : MonoBehaviour
     return hit.collider != null;
 }
 
-    private void HitEnemy(GameObject enemy)//æ•µã¸ã®å½“ãŸã‚Šåˆ¤å®š
+    private void HitEnemy(GameObject enemy)//“G‚Ö‚Ì“–‚½‚è”»’è
     {
-        float halfScaleY = transform.lossyScale.y / 2.0f;//ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ç¸¦ã®å¤§ãã•2åˆ†ã®ï¼‘
-        float enemyHalfScaleY = enemy.transform.lossyScale.y / 2.0f;//æ•µã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ç¸¦ã®å¤§ãã•2åˆ†ã®ï¼‘
-        if(transform.position.y - (halfScaleY - 0.1f) >= enemy.transform.position.y + (enemyHalfScaleY - 0.1f))//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒæ•µã‚ˆã‚Šä¸Šãªã‚‰
+        float halfScaleY = transform.lossyScale.y / 2.0f;//ƒIƒuƒWƒFƒNƒg‚Ìc‚Ì‘å‚«‚³2•ª‚Ì‚P
+        float enemyHalfScaleY = enemy.transform.lossyScale.y / 2.0f;//“GƒIƒuƒWƒFƒNƒg‚Ìc‚Ì‘å‚«‚³2•ª‚Ì‚P
+        if(transform.position.y - (halfScaleY - 0.1f) >= enemy.transform.position.y + (enemyHalfScaleY - 0.1f))//ƒvƒŒƒCƒ„[‚ª“G‚æ‚èã‚È‚ç
         {
-            Destroy(enemy);//æ•µã‚’å€’ã™
+            if (enemy.CompareTag("Enemy"))
+                EnemyPool.instance.ReleaseEnemy(EnemyPool.PoolType.WalkEnemy, enemy);
+            else if (enemy.CompareTag("Enemy2"))
+                EnemyPool.instance.ReleaseEnemy(EnemyPool.PoolType.RunEnemy, enemy);
+            else
+                Destroy(enemy);//“G‚ğ“|‚·
             rigid.linearVelocity = new Vector2(rigid.linearVelocity.x, 0.0f);
             rigid.AddForce(Vector2.up * jumpspeed, ForceMode2D.Impulse);
             anime.Play("Jump", 0, 0);
             Instantiate(jumpSE);
             
         }
-        else//ãƒ€ãƒ¡ãƒ¼ã‚¸å‡¦ç†
+        else//ƒ_ƒ[ƒWˆ—
         {
             enemy.GetComponent<Enemy>().PlayerDamage(this);
             gameObject.layer = LayerMask.NameToLayer("PlayerDamage");
@@ -214,11 +211,11 @@ public class Player : MonoBehaviour
 
     private void HitBoss(GameObject boss)
     {
-        float bossScaleY = transform.lossyScale.y / 2.0f;//ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ç¸¦ã®å¤§ãã•2åˆ†ã®ï¼‘
-        float bossHalfScaleY = boss.transform.lossyScale.y / 2.0f;//æ•µã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã®ç¸¦ã®å¤§ãã•2åˆ†ã®ï¼‘
+        float bossScaleY = transform.lossyScale.y / 2.0f;//ƒIƒuƒWƒFƒNƒg‚Ìc‚Ì‘å‚«‚³2•ª‚Ì‚P
+        float bossHalfScaleY = boss.transform.lossyScale.y / 2.0f;//“GƒIƒuƒWƒFƒNƒg‚Ìc‚Ì‘å‚«‚³2•ª‚Ì‚P
         if (transform.position.y - (bossScaleY - 0.1f) >= boss.transform.position.y + (bossHalfScaleY - 0.1f))
         {
-            Destroy(boss);//æ•µã‚’å€’ã™
+            Destroy(boss);//“G‚ğ“|‚·
             enemyBoss.isBossDie = true;
             enemyBoss.BossDie();
             rigid.linearVelocity = new Vector2(rigid.linearVelocity.x, 0.0f);
@@ -226,7 +223,7 @@ public class Player : MonoBehaviour
             anime.Play("Jump", 0, 0);
             Instantiate(jumpSE);
         }
-        else//ãƒ€ãƒ¡ãƒ¼ã‚¸å‡¦ç†
+        else//ƒ_ƒ[ƒWˆ—
         {
             float back = 10f;
             boss.GetComponent<Enemy>().PlayerDamage(this);
@@ -235,12 +232,12 @@ public class Player : MonoBehaviour
             if (inputDirection.x < 0)
             {
                 //back *= -1;
-                rigid.AddForce(-transform.forward * back, ForceMode2D.Impulse);//å¾Œã‚ã«ä¸‹ãŒã‚‹
+                rigid.AddForce(-transform.forward * back, ForceMode2D.Impulse);//Œã‚ë‚É‰º‚ª‚é
             }
         }
     }
 
-    IEnumerator Damage()//ãƒ€ãƒ¡ãƒ¼ã‚¸æ¼”å‡º
+    IEnumerator Damage()//ƒ_ƒ[ƒW‰‰o
     {
         Color color = spriteRenderer.color;
         for(int i = 0; i < damageTime; i++)
@@ -257,32 +254,32 @@ public class Player : MonoBehaviour
 
     public void Dead()
     {
-        if(hp <= 0)//HPãŒï¼ã«ãªã£ãŸã‚‰
+        if(hp <= 0)//HP‚ª‚O‚É‚È‚Á‚½‚ç
         {
             Destroy(gameObject);
         }
     }
 
-    private void OnBecameInvisible()//ç”»é¢å¤–å‡¦ç†
+    private void OnBecameInvisible()//‰æ–ÊŠOˆ—
     {
         Camera camera = Camera.main;
     if (camera == null)
     {
-        Debug.LogWarning("Main Camera ãŒè¦‹ã¤ã‹ã‚Šã¾ã›ã‚“ï¼");
+        Debug.LogWarning("Main Camera ‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñI");
         return;
     }
         if(camera.transform.position.y > transform.position.y)
             Destroy(gameObject);
     }
 
-    public void OnJump(InputAction.CallbackContext context)//ã‚¸ãƒ£ãƒ³ãƒ—ã«é–¢ã™ã‚‹å…¥åŠ›å‡¦ç†
+    public void OnJump(InputAction.CallbackContext context)//ƒWƒƒƒ“ƒv‚ÉŠÖ‚·‚é“ü—Íˆ—
     {
         if(!context.performed || bJump || !canJump) return;
 
         StartCoroutine(DoJump());
     }
 
-    public void Jump()//ã‚¿ãƒƒãƒæ“ä½œã§ã‚¸ãƒ£ãƒ³ãƒ—ã«é–¢ã™ã‚‹å…¥åŠ›å‡¦ç†
+    public void Jump()//ƒ^ƒbƒ`‘€ì‚ÅƒWƒƒƒ“ƒv‚ÉŠÖ‚·‚é“ü—Íˆ—
     {
         if(bJump || !canJump) return;
 
@@ -296,16 +293,16 @@ public class Player : MonoBehaviour
         rigid.AddForce(Vector2.up * jumpspeed, ForceMode2D.Impulse);
         Instantiate(jumpSE);
 
-        yield return new WaitForSeconds(0.2f);// 0.2ç§’ãã‚‰ã„ã‚¸ãƒ£ãƒ³ãƒ—ç„¡åŠ¹æ™‚é–“
+        yield return new WaitForSeconds(0.2f);// 0.2•b‚­‚ç‚¢ƒWƒƒƒ“ƒv–³ŒøŠÔ
         canJump = true;
     }
 
-// â†“ ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒãƒ€ãƒ¡ãƒ¼ã‚¸ã‚’å—ã‘ãŸæ™‚ã«ãƒ•ãƒ©ã‚°ã‚’ç«‹ã¦ã‚‹
+// « ƒvƒŒƒCƒ„[‚ªƒ_ƒ[ƒW‚ğó‚¯‚½‚Éƒtƒ‰ƒO‚ğ—§‚Ä‚é
 public bool tookDamage {get; set;} = false;
     public void Damage(int damage)
     {
         int oldHP = hp;
-        hp = Mathf.Max(hp - damage, 0);//HPã‚’æ¸›ã‚‰ã™
+        hp = Mathf.Max(hp - damage, 0);//HP‚ğŒ¸‚ç‚·
         if(hp < oldHP)
             tookDamage = true;
         Instantiate(damageSE);

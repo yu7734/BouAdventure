@@ -15,7 +15,6 @@ GameObject:
   - component: {fileID: 8024167808638810611}
   - component: {fileID: 7926775996528539604}
   - component: {fileID: 5651827383289405057}
-  - component: {fileID: 459179002223506719}
   m_Layer: 7
   m_Name: Enemy
   m_TagString: Enemy
@@ -40,6 +39,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &5732858005813254652
 SpriteRenderer:
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -58,6 +58,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -79,9 +81,11 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 1
+  m_MaskInteraction: 0
   m_Sprite: {fileID: 8596640243658272642, guid: 5d4daff38e3d9174b873918abcf2c1d4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -91,8 +95,8 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!50 &1370352415482961127
 Rigidbody2D:
   serializedVersion: 5
@@ -215,24 +219,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 469e0f97cf3ae417e8c98ca85ec40b98, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &459179002223506719
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1233693961158620141}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a0e1cf5e6e16d480e8720f2cceeacf68, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  moveSpeed: 2
-  attackPower: 1
-  jumpPower: 0
-  enemy: {fileID: 1233693961158620141}
-  enemy2: {fileID: 0}
-  enemy3: {fileID: 0}
-  shot: {fileID: 7972980551717230477, guid: 9f678850fcd184837825c6f39b193810, type: 3}
-  bulletSpeed: 0
-  span: 0

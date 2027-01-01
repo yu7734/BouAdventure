@@ -1,10 +1,8 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
-    //[Header("ç§»å‹•é€Ÿåº¦")]
+    //[Header("ˆÚ“®‘¬“x")]
     public float moveSpeed = 2;
     public int attackPower = 1;
     [SerializeField, Header("Enemy2")]
@@ -33,13 +31,13 @@ public class Enemy : MonoBehaviour
         HitFloor();
     }
 
-    private void Move()//å‹•ã
+    private void Move()//“®‚«
     {
         if(! bFloor)return;
         rigid.linearVelocity = new Vector2(moveDirection.x * moveSpeed, rigid.linearVelocity.y);
     }
 
-    private void ChangeMoveDirection()//å£ã«è§¦ã‚ŒãŸã‚‰å‘ãã‚’å¤‰ãˆã‚‹
+    private void ChangeMoveDirection()//•Ç‚ÉG‚ê‚½‚çŒü‚«‚ğ•Ï‚¦‚é
     {
         Vector2 halfSize = transform.lossyScale / 2.0f;
         int layerMask = LayerMask.GetMask("Floor");
@@ -63,7 +61,7 @@ public class Enemy : MonoBehaviour
         }
     }
 
-    private void HitFloor()//åºŠã«è§¦ã‚ŒãŸã‚‰
+    private void HitFloor()//°‚ÉG‚ê‚½‚ç
     {
         int layerMask = LayerMask.GetMask("Floor");
         Vector3 rayPos = transform.position - new Vector3(0.0f, transform.lossyScale.y / 2.0f);
@@ -82,7 +80,7 @@ public class Enemy : MonoBehaviour
         }
     }
 
-    public void PlayerDamage(Player player)//ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã«å½“ãŸã£ãŸã‚‰
+    public void PlayerDamage(Player player)//ƒvƒŒƒCƒ„[‚É“–‚½‚Á‚½‚ç
     {
         player.Damage(attackPower);
     }
@@ -91,7 +89,7 @@ public class Enemy : MonoBehaviour
     {
         if(collision.gameObject.tag=="DestroyZone")
         {
-            Destroy(gameObject);
+            EnemyPool.instance.ReleaseEnemy(EnemyPool.PoolType.WalkEnemy, this.gameObject);
         }
     }
 }

@@ -1,6 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
-using System.Diagnostics.Tracing;
 using UnityEngine;
 
 public class CameraChecker : MonoBehaviour
@@ -38,7 +35,10 @@ public class CameraChecker : MonoBehaviour
         Vector3 cameraMinPos = Camera.main.ScreenToWorldPoint(Vector3.zero);
         if(mode == Mode.RenderOut && transform.position.x < cameraMinPos.x)
         {
-            Destroy(gameObject);
+            if (this.CompareTag("Enemy"))
+                EnemyPool.instance.ReleaseEnemy(EnemyPool.PoolType.WalkEnemy, this.gameObject);
+            else if (this.CompareTag("Enemy2"))
+                EnemyPool.instance.ReleaseEnemy(EnemyPool.PoolType.RunEnemy, this.gameObject);
         }
         
         if(mode == Mode.Render)
